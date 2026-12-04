@@ -45,6 +45,11 @@
     <img src="https://dartnode.com/branding/DN-Open-Source-sm.png" alt="Powered by DartNode" />
   </a>
 </p>
+<p align="center">
+  <a href="https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath">
+    Hosted on CubePath
+  </a>
+</p>
 
 
 
