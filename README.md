@@ -33,7 +33,6 @@
   <img src="https://img.shields.io/badge/Monitoring-Prometheus%20%7C%20Grafana-orange?logo=prometheus&logoColor=white" alt="Prometheus Grafana">
   <img src="https://img.shields.io/badge/Communication-ZeroMQ-green?logo=zeromq&logoColor=white" alt="ZeroMQ">
 </p>
-[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source)
 
 
 ---
@@ -46,7 +45,7 @@
 
 [Hosted on CubePath](https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath)
 
-
+[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source)
 
 ---
 
