@@ -40,12 +40,13 @@
 <!-- ========================= -->
 <!--      Powered by DartNode  -->
 <!-- ========================= -->
-
 <p align="center">
-  <a href="[https://dartnode.com](https://dartnode.com/branding/DN-Open-Source-sm.png)" title="Powered by DartNode - Free VPS for Open Source">
+  <a href="https://dartnode.com" title="Powered by DartNode - Free VPS for Open Source">
     <img src="https://dartnode.com/branding/DN-Open-Source-sm.png" alt="Powered by DartNode" />
   </a>
 </p>
+
+
 
 ---
 
