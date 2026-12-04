@@ -3,7 +3,7 @@
 <!-- ========================= -->
 
 <p align="center">
-  <!-- Temporary placeholder logo (replace later with your own file if you wish) -->
+  <!-- Project Logo -->
   <img src="https://placehold.co/240x240/111111/FFFFFF?text=DDLSim-Lab" alt="DDLSim-Lab placeholder logo" width="180" />
 </p>
 
@@ -32,6 +32,20 @@
   <img src="https://img.shields.io/badge/Tools-Docker%20%7C%20Kubernetes-blueviolet?logo=docker&logoColor=white" alt="Docker K8s">
   <img src="https://img.shields.io/badge/Monitoring-Prometheus%20%7C%20Grafana-orange?logo=prometheus&logoColor=white" alt="Prometheus Grafana">
   <img src="https://img.shields.io/badge/Communication-ZeroMQ-green?logo=zeromq&logoColor=white" alt="ZeroMQ">
+</p>
+
+---
+
+# **DDLSim-Lab**
+
+<!-- ========================= -->
+<!--      Powered by DartNode  -->
+<!-- ========================= -->
+
+<p align="center">
+  <a href="https://dartnode.com" title="Powered by DartNode - Free VPS for Open Source">
+    <img src="https://dartnode.com/branding/DN-Open-Source-sm.png" alt="Powered by DartNode" />
+  </a>
 </p>
 
 ---
