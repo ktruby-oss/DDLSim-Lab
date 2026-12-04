@@ -40,16 +40,9 @@
 <!-- ========================= -->
 <!--      Powered by DartNode  -->
 <!-- ========================= -->
-<p align="center">
-  <a href="https://dartnode.com" title="Powered by DartNode - Free VPS for Open Source">
-    <img src="https://dartnode.com/branding/DN-Open-Source-sm.png" alt="Powered by DartNode" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath">
-    Hosted on CubePath
-  </a>
-</p>
+[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source?promo=WELCOME20)
+
+[Hosted on CubePath](https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath)
 
 
 
