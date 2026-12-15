@@ -41,12 +41,6 @@
 <!-- ========================= -->
 <!--      Powered by DartNode  -->
 <!-- ========================= -->
-[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source?promo=WELCOME20)
-
-[Hosted on CubePath](https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath)
-
-[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source)
-
 ---
 
 # **DDLSim-Lab**
