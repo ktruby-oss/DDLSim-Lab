@@ -28,7 +28,7 @@ The following behaviors are not tolerated:14
 If you experience or witness any unacceptable behavior, please report it to the project maintainers:
 
 - **Kaitlyn Brishae Truby**  
-  - GitHub: [@DarekHub](https://github.com/ktruby-oss)  
+  - GitHub: [@ktruby-oss](https://github.com/ktruby-oss)  
   - Email: [Kaitlyn.Truby@mail2scientist.com](mailto: Kaitlyn.Truby@mail2scientist.com)32
 
 We will respond promptly and take appropriate action to address the situation.
