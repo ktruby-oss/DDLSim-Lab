@@ -1,67 +1,54 @@
-import os
-import time
-import random
-from datetime import datetime
-import torch
-import torch.distributed as dist
-import torch.multiprocessing as mp
-from torch import nn, optim
-from torch.nn.parallel import DistributedDataParallel as DDP
+"""Run main.py with a fresh local output directory and save its settings."""
 
-def setup(rank, world_size):
-    os.environ["MASTER_ADDR"] = "127.0.0.1"
-    os.environ["MASTER_PORT"] = "29500"
-    dist.init_process_group("gloo", rank=rank, world_size=world_size)
+import argparse
+from dataclasses import asdict, replace
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 
-def cleanup():
-    dist.destroy_process_group()
+from main import Config, load_config
 
-class SimpleModel(nn.Module):
-    def __init__(self):
-        super(SimpleModel, self).__init__()
-        self.fc = nn.Linear(10, 10)
+ROOT = Path(__file__).resolve().parent
 
-    def forward(self, x):
-        return self.fc(x)
 
-def simulate_network(epoch, rank):
-    delay = random.uniform(0.01, 0.1)
-    time.sleep(delay)
-    return True
+def main() -> int:
+    """Use the main simulator instead of maintaining a second training loop."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="JSON settings for main.py")
+    parser.add_argument("--run-dir", type=Path, help="new output directory; it must not exist")
+    args = parser.parse_args()
 
-def train(rank, world_size, log_path):
-    setup(rank, world_size)
-    device = torch.device("cpu")
-    model = SimpleModel().to(device)
-    ddp_model = DDP(model)
-    optimizer = optim.SGD(ddp_model.parameters(), lr=0.01)
-    loss_fn = nn.MSELoss()
+    try:
+        config = (
+            load_config(args.config)
+            if args.config is not None
+            else Config(world_size=2, epochs=5, skip_probability=0)
+        )
+        if args.run_dir is None:
+            log_root = ROOT / "logs"
+            log_root.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            run_dir = Path(tempfile.mkdtemp(prefix=f"run-{stamp}-", dir=log_root))
+        else:
+            run_dir = args.run_dir.resolve()
+            run_dir.mkdir(parents=True, exist_ok=False)
 
-    # افتح ملف اللوج لكل نود بشكل منفصل
-    with open(f"{log_path}_node{rank}.log", "w") as log_file:
-        for epoch in range(1, 6):
-            if not simulate_network(epoch, rank):
-                continue
-            inputs = torch.randn(32, 10).to(device)
-            targets = torch.randn(32, 10).to(device)
-            optimizer.zero_grad()
-            outputs = ddp_model(inputs)
-            loss = loss_fn(outputs, targets)
-            loss.backward()
-            optimizer.step()
+        # Each automation run gets its own logs, even if input JSON sets log_dir.
+        settings = replace(config, log_dir=str(run_dir))
+        settings.validate()
+        snapshot = run_dir / "config.json"
+        snapshot.write_text(json.dumps(asdict(settings), indent=2) + "\n", encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
-            if rank == 0:
-                log_file.write(f"Epoch {epoch} | Loss: {loss.item():.4f}\n")
-                print(f"[Epoch {epoch}] Loss: {loss.item():.4f}")
-    cleanup()
+    print(f"Run directory: {run_dir}", flush=True)
+    return subprocess.run(
+        [sys.executable, str(ROOT / "main.py"), "--config", str(snapshot)], check=False
+    ).returncode
 
-def run_auto_ddlsim():
-    world_size = 2
-    os.makedirs("logs", exist_ok=True)
-    log_name = datetime.now().strftime("ddlsim_%Y%m%d_%H%M%S.log")
-    log_path = os.path.join("logs", log_name)
-
-    mp.spawn(train, args=(world_size, log_path), nprocs=world_size, join=True)
 
 if __name__ == "__main__":
-    run_auto_ddlsim()
+    raise SystemExit(main())
