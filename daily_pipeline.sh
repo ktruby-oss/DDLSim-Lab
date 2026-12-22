@@ -1,27 +1,37 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Run on demand from any directory. This script does not schedule runs or use Git.
+set -euo pipefail
 
-cd ~/DDLSim-BY-KTRUBY
-source venv/bin/activate
+if (( $# > 1 )); then
+    printf 'Usage: %s [config.json]\n' "$0" >&2
+    exit 2
+fi
 
-NOW=$(date +"%Y-%m-%d")
-LOG_DIR="logs"
-LOG_FILE="$LOG_DIR/ddlsim_${NOW}.log"
-REPORT_FILE="$LOG_DIR/report_${NOW}.md"
+repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+python_bin="${PYTHON:-python}"
+log_root="${DDLSIM_LOG_ROOT:-$repo_dir/logs}"
+mkdir -p -- "$log_root"
+stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+run_dir="$(mktemp -d "$log_root/daily-$stamp-XXXXXX")"
+console_log="$run_dir/console.log"
+args=(--run-dir "$run_dir/workers")
+if (( $# == 1 )); then
+    args+=(--config "$1")
+fi
 
-mkdir -p $LOG_DIR
+exit_code=0
+"$python_bin" "$repo_dir/auto_run_ddlsim.py" "${args[@]}" >"$console_log" 2>&1 || exit_code=$?
 
-python auto_run_ddlsim.py > "$LOG_FILE"
+{
+    printf '# DDLSim local run\n\n'
+    printf 'Started (UTC): `%s`\n\n' "$stamp"
+    printf 'Process exit code: `%s`\n\n' "$exit_code"
+    printf 'See [console.log](console.log) for standard output and errors.\n'
+    if [[ -f "$run_dir/workers/config.json" ]]; then
+        printf 'See [effective settings](workers/config.json) and per-rank logs in `workers/`.\n'
+    fi
+} >"$run_dir/report.md"
 
-echo "# DDLSim Daily Report - $NOW" > $REPORT_FILE
-echo "" >> $REPORT_FILE
-echo "## Training Log Summary" >> $REPORT_FILE
-echo '```' >> $REPORT_FILE
-tail -n 10 "$LOG_FILE" >> $REPORT_FILE
-echo '```' >> $REPORT_FILE
-echo "" >> $REPORT_FILE
-echo "_Auto-generated on $(date) by $(hostname)_" >> $REPORT_FILE
-
-git add logs/*.log
-git add logs/*.md
-git commit -m "Auto-update: daily logs and report - $NOW"
-git push origin main
+cat -- "$console_log"
+printf 'Local report: %s\n' "$run_dir/report.md"
+exit "$exit_code"
