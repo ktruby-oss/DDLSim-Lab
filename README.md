@@ -13,15 +13,13 @@
 <p align="center">
   <!-- Badges -->
   <img alt="Research" src="https://img.shields.io/badge/Research-Active_Since_2025-blueviolet">
-  <img alt="GitHub Repo stars" src="https://img.shields.io/badge/stars-5000%2B-brightgreen?logo=github">
-  <img alt="GitHub forks" src="https://img.shields.io/badge/forks-5000%2B-brightgreen?logo=github">
+  <img alt="GitHub Repo stars" src="https://img.shields.io/badge/stars-20%2B-brightgreen?logo=github">
+  <img alt="GitHub forks" src="https://img.shields.io/badge/forks-active-brightgreen?logo=github">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2ea44f?logo=open-source-initiative&logoColor=white">
   <img alt="Open Source Love" src="https://img.shields.io/badge/Open%20Source-Love-ff69b4?logo=github">
-  <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%20-yes-brightgreen.svg">
+  <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%50-yes-brightgreen.svg">
   <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat">
-  <img alt="Issues" src="https://img.shields.io/github/issues/ktruby-oss/DDLSim-Lab?color=brightgreen">
   <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/ktruby-oss/DDLSim-Lab?color=brightgreen">
-  <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/ktruby-oss/DDLSim-Lab?color=brightgreen">
   <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg">
 </p>
 
