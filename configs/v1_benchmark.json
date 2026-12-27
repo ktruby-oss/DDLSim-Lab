@@ -1,0 +1,12 @@
+{
+  "name": "v1-benchmark",
+  "nodes": 2,
+  "scenarios": ["baseline", "high_latency", "packet_loss", "limited_bandwidth", "combined", "outage_recovery"],
+  "repetitions": 3,
+  "ping_count": 200,
+  "throughput_seconds": 4,
+  "steps": 30,
+  "batch": 32,
+  "hidden": 256,
+  "seed": 42
+}
