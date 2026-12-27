@@ -12,7 +12,7 @@
 <p align="center">
   <!-- Badges -->
   <img alt="Research" src="https://img.shields.io/badge/Research-Active_Since_2025-blueviolet">
-  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/ktruby-oss/DDLSim-Lab?style=flat&logo=github">
+  <img alt="GitHub Repo stars" src="https://img.shields.io/badge/stars-20%2B-brightgreen?logo=github">
   <img alt="GitHub forks" src="https://img.shields.io/github/forks/ktruby-oss/DDLSim-Lab?style=flat&logo=github">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2ea44f?logo=open-source-initiative&logoColor=white">
   <img alt="Open Source Love" src="https://img.shields.io/badge/Open%20Source-Love-ff69b4?logo=github">
@@ -56,12 +56,6 @@
 **Created by Kaitlyn Brishae Truby (Kaitlyn Truby)** | Contributed by many American universities  
 
 ---
-
-## A note from the project
-
-> Although some research bodies turned our project down at first, we carried on with our research, with love, from early 2025 to the end of 2026, and we are still building many things. Thank you to everyone who contributed to the project, to our current researchers and to the hidden contributors.
-
-<p dir="rtl">على الرغم من الجهات البحثية التي رفضت مشروعنا في الأول، واصلنا أبحاثنا بكل حب من بداية 2025 إلى نهاية 2026، وما زلنا نصنع أشياء كثيرة. شكراً لمن ساهم في المشروع، شكراً للباحثين الحاليين والمساهمين الخفاء.</p>
 
 ## Platform 1.0
 
@@ -195,4 +189,10 @@ For questions, collaborations, or media inquiries:
 - **Email**: Kaitlyn.Truby@mail2scientist.com 
 
 > _"The best way to predict the future is to simulate it."_  
-> — Adapted from Alan Kay  
+> — Adapted from Alan Kay
+
+---
+
+## A note from the project
+
+> Although some research institutions rejected our project at the beginning, many other research communities supported us. We continued our research with love from early 2025 through the end of 2026, and we are still building many things. Thank you to everyone who contributed, to our current researchers and to the hidden contributors.
