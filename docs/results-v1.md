@@ -36,6 +36,12 @@ node interface and counted the ICMP packets sent to it (test `test_attach_counts
 passed in [this CI run](https://github.com/ktruby-oss/DDLSim-Lab/actions/runs/52183409176)).
 This is a functional check. The benchmark tables above use kernel interface counters.
 
+## Container validation
+
+DDP across two Docker containers with 20 ms netem delay completed successfully in
+[this CI run](https://github.com/ktruby-oss/DDLSim-Lab/actions/runs/52183641181).
+This is a functional check on one host; its timings are not part of the tables above.
+
 ## Reproduce
 
 ```bash
