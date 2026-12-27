@@ -60,7 +60,7 @@
 ## Watch the explainer (1:22)
 
 <p align="center">
-  <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/assets/ddlsim_explainer.mp4">
+  <a href="https://cdn.jsdelivr.net/gh/ktruby-oss/DDLSim-Lab@6b338054e299d8ee8d262c89ebce86d06065e83e/docs/assets/ddlsim_explainer.mp4">
     <img src="docs/assets/explainer-poster.jpg" alt="Play the DDLSim-Lab explainer video" width="80%" />
   </a>
 </p>
