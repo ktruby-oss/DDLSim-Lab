@@ -1,5 +1,7 @@
 # Installation Guide
 
+> **1.0:** this page describes `main.py`. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
+
 DDLSim-Lab runs on one machine with local CPU workers. The setup below matches the repository's Ubuntu workflow: Python 3.10 and PyTorch 2.7.1 (CPU) with Gloo. No GPU, MPI, or ZeroMQ is needed. The repository does not include a Dockerfile.
 
 ## Clone the repository and install PyTorch

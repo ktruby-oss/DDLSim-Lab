@@ -1,5 +1,7 @@
 # DDLSim-Lab API reference
 
+> **1.0:** this page describes `main.py`. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
+
 DDLSim-Lab runs PyTorch DistributedDataParallel (DDP) with the Gloo backend on a single machine. It spawns local CPU worker processes and trains a small model on synthetic tensors. Delays and skipped training updates are simulated in Python. It does not shape or drop packets, emulate network links, or launch workers on other machines or GPUs.
 
 ## Command line
@@ -62,3 +64,20 @@ The definitions below are in [`main.py`](../main.py). The CLI is the entry point
 ## Output
 
 Each rank logs its own loss on a completed update, skipped updates, and its final counts in `ddlsim_node{rank}.log` (for example, `ddlsim_node0.log`). Rank 0 also prints update results and final counts to stdout. The displayed loss is rank 0's local loss, not an average across ranks.
+
+## Python API (`ddlsim`)
+
+```python
+from ddlsim.netem import NetemController, NetworkConditions, ScenarioRunner, load_scenario
+
+controller = NetemController("eth1", allowed=["eth1"])
+with controller:                                   # restores on exit
+    controller.apply(NetworkConditions(latency_ms=40, loss_pct=1))
+
+runner = ScenarioRunner(load_scenario("combined"), [controller]).start()
+runner.stop()                                      # stops and restores
+```
+
+The dashboard HTTP API: `GET /api/scenarios`, `GET /api/runs`, `POST /api/runs`,
+`POST /api/runs/<id>/stop`, `GET /api/runs/<id>/{live,summary,report.html,...}`,
+`GET /api/compare/<a>/<b>`. POST requests need the per-start `X-DDLSim-Token`.

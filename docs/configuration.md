@@ -1,5 +1,7 @@
 # Configuration Reference
 
+> **1.0:** this page describes `main.py`. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
+
 DDLSim-Lab runs local CPU workers on one machine using PyTorch DistributedDataParallel with Gloo. It reads an optional UTF-8 JSON configuration file. The file must contain a single, flat JSON object. YAML, backend selection (including MPI and ZeroMQ), and packet-loss settings are not supported.
 
 ## Run with defaults or a JSON file
