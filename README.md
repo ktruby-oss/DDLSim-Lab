@@ -63,6 +63,8 @@
   <a href="https://cdn.jsdelivr.net/gh/ktruby-oss/DDLSim-Lab@6b338054e299d8ee8d262c89ebce86d06065e83e/docs/assets/ddlsim_explainer.mp4">
     <img src="docs/assets/explainer-poster.jpg" alt="Play the DDLSim-Lab explainer video" width="80%" />
   </a>
+  <br />
+  <a href="https://cdn.jsdelivr.net/gh/ktruby-oss/DDLSim-Lab@6b338054e299d8ee8d262c89ebce86d06065e83e/docs/assets/ddlsim_explainer.mp4"><b>&#9654; Play the video</b></a>
 </p>
 
 ## Platform 1.0
