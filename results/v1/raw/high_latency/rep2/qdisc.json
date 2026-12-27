@@ -1,0 +1,34 @@
+{
+  "node0": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "delay": {
+        "delay": 0.05,
+        "jitter": 0,
+        "correlation": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  },
+  "node1": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "delay": {
+        "delay": 0.05,
+        "jitter": 0,
+        "correlation": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  }
+}

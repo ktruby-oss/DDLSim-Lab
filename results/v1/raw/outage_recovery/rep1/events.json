@@ -1,0 +1,48 @@
+[
+  {
+    "time": 1798410975.359831,
+    "conditions": {
+      "latency_ms": 0.0,
+      "jitter_ms": 0.0,
+      "loss_pct": 0.0,
+      "corrupt_pct": 0.0,
+      "duplicate_pct": 0.0,
+      "reorder_pct": 0.0,
+      "rate_mbit": 0.0,
+      "down": false,
+      "limit": 10000
+    }
+  },
+  {
+    "time": 1798410978.3755662,
+    "conditions": {
+      "latency_ms": 0.0,
+      "jitter_ms": 0.0,
+      "loss_pct": 0.0,
+      "corrupt_pct": 0.0,
+      "duplicate_pct": 0.0,
+      "reorder_pct": 0.0,
+      "rate_mbit": 0.0,
+      "down": true,
+      "limit": 10000
+    }
+  },
+  {
+    "time": 1798410980.388362,
+    "conditions": {
+      "latency_ms": 0.0,
+      "jitter_ms": 0.0,
+      "loss_pct": 0.0,
+      "corrupt_pct": 0.0,
+      "duplicate_pct": 0.0,
+      "reorder_pct": 0.0,
+      "rate_mbit": 0.0,
+      "down": false,
+      "limit": 10000
+    }
+  },
+  {
+    "time": 1798410983.3885374,
+    "event": "restored"
+  }
+]

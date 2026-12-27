@@ -1,0 +1,163 @@
+{
+  "name": "v1-benchmark",
+  "nodes": 2,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "description": "No injected faults",
+      "steps": [
+        {
+          "duration_s": 0.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    },
+    {
+      "name": "high_latency",
+      "description": "50 ms one-way delay per node",
+      "steps": [
+        {
+          "duration_s": 0.0,
+          "conditions": {
+            "latency_ms": 50,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    },
+    {
+      "name": "packet_loss",
+      "description": "2% random loss",
+      "steps": [
+        {
+          "duration_s": 0.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 2,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    },
+    {
+      "name": "limited_bandwidth",
+      "description": "20 Mbit/s egress limit",
+      "steps": [
+        {
+          "duration_s": 0.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 20,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    },
+    {
+      "name": "combined",
+      "description": "30 ms delay, 5 ms jitter, 1% loss, 50 Mbit/s",
+      "steps": [
+        {
+          "duration_s": 0.0,
+          "conditions": {
+            "latency_ms": 30,
+            "jitter_ms": 5,
+            "loss_pct": 1,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 50,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    },
+    {
+      "name": "outage_recovery",
+      "description": "Link down for 2 s, then back",
+      "steps": [
+        {
+          "duration_s": 3.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": false,
+            "limit": 10000
+          }
+        },
+        {
+          "duration_s": 2.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": true,
+            "limit": 10000
+          }
+        },
+        {
+          "duration_s": 3.0,
+          "conditions": {
+            "latency_ms": 0.0,
+            "jitter_ms": 0.0,
+            "loss_pct": 0.0,
+            "corrupt_pct": 0.0,
+            "duplicate_pct": 0.0,
+            "reorder_pct": 0.0,
+            "rate_mbit": 0.0,
+            "down": false,
+            "limit": 10000
+          }
+        }
+      ]
+    }
+  ],
+  "repetitions": 3,
+  "ping_count": 200,
+  "throughput_seconds": 4,
+  "steps": 30,
+  "batch": 32,
+  "hidden": 256,
+  "seed": 42,
+  "sample_interval": 0.5,
+  "timeout_s": 300
+}

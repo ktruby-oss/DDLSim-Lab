@@ -1,0 +1,54 @@
+{
+  "node0": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "delay": {
+        "delay": 0.03,
+        "jitter": 0.005,
+        "correlation": 0
+      },
+      "loss-random": {
+        "loss": 0.01,
+        "correlation": 0
+      },
+      "rate": {
+        "rate": 6250000,
+        "packetoverhead": 0,
+        "cellsize": 0,
+        "celloverhead": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  },
+  "node1": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "delay": {
+        "delay": 0.03,
+        "jitter": 0.005,
+        "correlation": 0
+      },
+      "loss-random": {
+        "loss": 0.01,
+        "correlation": 0
+      },
+      "rate": {
+        "rate": 6250000,
+        "packetoverhead": 0,
+        "cellsize": 0,
+        "celloverhead": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  }
+}

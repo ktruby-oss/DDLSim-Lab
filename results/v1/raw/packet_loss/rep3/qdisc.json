@@ -1,0 +1,32 @@
+{
+  "node0": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "loss-random": {
+        "loss": 0.02,
+        "correlation": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  },
+  "node1": {
+    "kind": "netem",
+    "handle": "1:",
+    "root": true,
+    "refcnt": 2,
+    "options": {
+      "limit": 10000,
+      "loss-random": {
+        "loss": 0.02,
+        "correlation": 0
+      },
+      "ecn": false,
+      "gap": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "time": 1798411078.536059,
+    "conditions": {
+      "latency_ms": 30,
+      "jitter_ms": 5,
+      "loss_pct": 1,
+      "corrupt_pct": 0.0,
+      "duplicate_pct": 0.0,
+      "reorder_pct": 0.0,
+      "rate_mbit": 50,
+      "down": false,
+      "limit": 10000
+    }
+  },
+  {
+    "time": 1798411152.6747944,
+    "event": "restored"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "date_utc": "2026-12-27T22:33:24+00:00",
+  "kernel": "7.3.4",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "cpu_count": 1,
+  "topology": "single host; Linux network namespaces joined by veth and a bridge; netem on each node's egress",
+  "torch": "2.7.1+cpu",
+  "base_commit": "f4c6c322f58a2c385bdc8e9d9181e3a917a2d9a5"
+}

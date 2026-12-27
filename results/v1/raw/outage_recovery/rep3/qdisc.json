@@ -1,0 +1,16 @@
+{
+  "node0": {
+    "kind": "noqueue",
+    "handle": "0:",
+    "root": true,
+    "refcnt": 2,
+    "options": {}
+  },
+  "node1": {
+    "kind": "noqueue",
+    "handle": "0:",
+    "root": true,
+    "refcnt": 2,
+    "options": {}
+  }
+}
