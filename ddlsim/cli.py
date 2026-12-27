@@ -23,7 +23,7 @@ def _run(args, argv):
     from .bench.runner import ExperimentConfig, run_experiment
     from .cluster.netns import enter_sandbox
     data = json.loads(Path(args.config).read_text(encoding="utf-8")) if args.config else {}
-    for key in ("name", "nodes", "repetitions", "steps"):
+    for key in ("name", "nodes", "repetitions", "steps", "backend"):
         if getattr(args, key) is not None:
             data[key] = getattr(args, key)
     if args.scenario:
@@ -99,6 +99,7 @@ def parser():
     run.add_argument("--nodes", type=int)
     run.add_argument("--repetitions", type=int)
     run.add_argument("--steps", type=int)
+    run.add_argument("--backend", choices=("gloo", "zmq"))
 
     commands.add_parser("scenarios", help="list built-in scenarios")
     report = commands.add_parser("report", help="rebuild reports from raw data")

@@ -39,8 +39,11 @@ class ExperimentConfig:
     seed: int = 42
     sample_interval: float = 0.5
     timeout_s: int = 300
+    backend: str = "gloo"  # or "zmq"; MPI runs are started with mpiexec
 
     def validate(self):
+        if self.backend not in ("gloo", "zmq"):
+            raise ValueError("backend must be gloo or zmq")
         if not isinstance(self.name, str) or not 0 < len(self.name) <= 60:
             raise ValueError("name must be 1-60 characters")
         limits = {"nodes": (2, 16), "repetitions": (1, 50), "ping_count": (0, 10000),
@@ -134,7 +137,7 @@ def _ddp(cluster, config, status_path):
     def job(rank, node):
         argv = [sys.executable, "-m", "ddlsim.bench.ddp_workload", "--steps", str(config.steps),
                 "--batch", str(config.batch), "--hidden", str(config.hidden),
-                "--seed", str(config.seed)]
+                "--seed", str(config.seed), "--backend", config.backend]
         env = dict(_child_env(), RANK=rank, WORLD_SIZE=len(cluster.nodes),
                    MASTER_ADDR=cluster.nodes[0].address, MASTER_PORT=29500,
                    GLOO_SOCKET_IFNAME=node.interface)

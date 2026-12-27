@@ -3,5 +3,8 @@
 torch>=2.0
 # Optional: charts in reports.
 matplotlib>=3.7
+# Optional transports: ZeroMQ, and MPI (needs an MPI installation such as openmpi-bin).
+pyzmq>=25
+mpi4py>=3.1
 # System packages for experiments: iproute2 iputils-ping util-linux
 # Optional for XDP: clang libbpf-dev linux-libc-dev bpftool

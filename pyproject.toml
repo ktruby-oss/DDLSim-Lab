@@ -13,6 +13,8 @@ dependencies = []
 [project.optional-dependencies]
 ddp = ["torch>=2.0"]
 charts = ["matplotlib>=3.7"]
+zmq = ["pyzmq>=25"]
+mpi = ["mpi4py>=3.1"]
 
 [project.scripts]
 ddlsim = "ddlsim.cli:main"

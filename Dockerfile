@@ -4,6 +4,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
     --extra-index-url https://pypi.org/simple torch==2.7.1+cpu
+RUN pip install --no-cache-dir pyzmq
 WORKDIR /app
 COPY main.py ./
 COPY ddlsim ./ddlsim

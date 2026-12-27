@@ -94,3 +94,16 @@ RANK=0 WORLD_SIZE=2 MASTER_ADDR=<ip-of-machine-0> MASTER_PORT=29500 \
 one machine. Open the rendezvous and Gloo ports only between the test machines.
 See [deployment.md](deployment.md) for Kubernetes, Grafana and bare metal. Multi-machine
 measurements are planned for the next release.
+
+## Transports: Gloo, ZeroMQ, MPI
+
+| Backend | How gradients move | Start |
+| --- | --- | --- |
+| `gloo` (default) | PyTorch DDP all-reduce | `python -m ddlsim run` |
+| `zmq` | Star: rank 0 gathers, averages, returns (pyzmq) | `python -m ddlsim run --backend zmq` |
+| `mpi` | `MPI_Allreduce` (mpi4py) | `mpiexec -n 2 python -m ddlsim.bench.ddp_workload --backend mpi` |
+
+The transports use different algorithms, so their step times are not a like-for-like
+library comparison. Published v1 results use Gloo. MPI is tested with local ranks;
+MPI across machines (`mpiexec --hostfile hosts`) and inside the namespace runner is
+planned for the next release.

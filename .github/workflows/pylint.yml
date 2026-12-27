@@ -23,7 +23,10 @@ jobs:
       - name: Install PyTorch CPU, Matplotlib and Pylint
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
-          python -m pip install matplotlib pyyaml pylint==3.3.8
+          python -m pip install matplotlib pyyaml pylint==3.3.8 pyzmq
+          sudo apt-get update
+          sudo apt-get install -y openmpi-bin libopenmpi-dev
+          python -m pip install mpi4py
       - name: Check Python for Pylint errors
         run: python -m pylint --errors-only main.py auto_run_ddlsim.py ddlsim tests deploy/bare-metal/launch.py
       - name: Check pipeline shell syntax
@@ -45,7 +48,7 @@ jobs:
           command -v bpftool || sudo apt-get install -y "linux-tools-$(uname -r)" linux-tools-common
           sudo python3 -m venv /opt/ddlsim
           sudo /opt/ddlsim/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
-          sudo /opt/ddlsim/bin/pip install matplotlib
+          sudo /opt/ddlsim/bin/pip install matplotlib pyzmq
       - name: Run tests as root (XDP attach included)
         run: sudo env "PATH=/opt/ddlsim/bin:$PATH" /opt/ddlsim/bin/python -m unittest discover -s tests -v
 
