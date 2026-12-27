@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="DDLSim-Lab: network fault injection and distributed training experiments">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="72" y="170" font-size="82" font-weight="700" fill="#f8fafc">DDLSim<tspan fill="url(#accent)">-Lab</tspan></text>
+    <rect x="76" y="194" width="360" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="74" y="246" font-size="27" fill="#cbd5e1">Network fault injection for distributed training</text>
+    <text x="74" y="292" font-size="21" fill="#7dd3fc">tc/netem  ·  eBPF/XDP  ·  PyTorch DDP  ·  Kubernetes  ·  Grafana</text>
+    <text x="74" y="340" font-size="18" fill="#94a3b8">Open-source research since 2025</text>
+  </g>
+  <g stroke="url(#accent)" stroke-width="3" fill="none" stroke-opacity="0.85">
+    <path d="M1010 200 L900 92"/><path d="M1010 200 L1150 100"/><path d="M1010 200 L1170 280"/>
+    <path d="M1010 200 L905 312" stroke-dasharray="8 10"/><path d="M900 92 L1150 100" stroke-opacity="0.3"/>
+    <path d="M1170 280 L905 312" stroke-opacity="0.3"/>
+  </g>
+  <g fill="#0b1020" stroke="url(#accent)" stroke-width="4">
+    <circle cx="1010" cy="200" r="42"/><circle cx="900" cy="92" r="24"/><circle cx="1150" cy="100" r="28"/>
+    <circle cx="1170" cy="280" r="24"/><circle cx="905" cy="312" r="28"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="1010" cy="200" r="13"/><circle cx="900" cy="92" r="7"/><circle cx="1150" cy="100" r="8"/>
+    <circle cx="1170" cy="280" r="7"/><circle cx="905" cy="312" r="8"/><circle cx="955" cy="146" r="5"/>
+    <circle cx="1090" cy="240" r="5"/>
+  </g>
+</svg>

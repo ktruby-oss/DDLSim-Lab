@@ -3,8 +3,7 @@
 <!-- ========================= -->
 <!-- Verified on DartNode: DNOS-807ED691 -->
 <p align="center">
-  <!-- Project Logo -->
-  <img src="https://placehold.co/240x240/111111/FFFFFF?text=DDLSim-Lab" alt="DDLSim-Lab placeholder logo" width="180" />
+  <img src="docs/assets/banner.svg" alt="DDLSim-Lab: network fault injection for distributed training" width="100%" />
 </p>
 
 <h1 align="center">DDLSim-Lab</h1>
@@ -13,14 +12,25 @@
 <p align="center">
   <!-- Badges -->
   <img alt="Research" src="https://img.shields.io/badge/Research-Active_Since_2025-blueviolet">
-  <img alt="GitHub Repo stars" src="https://img.shields.io/badge/stars-20%2B-brightgreen?logo=github">
-  <img alt="GitHub forks" src="https://img.shields.io/badge/forks-active-brightgreen?logo=github">
+  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/ktruby-oss/DDLSim-Lab?style=flat&logo=github">
+  <img alt="GitHub forks" src="https://img.shields.io/github/forks/ktruby-oss/DDLSim-Lab?style=flat&logo=github">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-2ea44f?logo=open-source-initiative&logoColor=white">
   <img alt="Open Source Love" src="https://img.shields.io/badge/Open%20Source-Love-ff69b4?logo=github">
-  <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%50-yes-brightgreen.svg">
+  <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-brightgreen.svg">
   <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat">
   <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/ktruby-oss/DDLSim-Lab?color=brightgreen">
   <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg">
+</p>
+
+<p align="center">
+  <a href="https://github.com/ktruby-oss/DDLSim-Lab/actions/workflows/pylint.yml"><img alt="CI" src="https://github.com/ktruby-oss/DDLSim-Lab/actions/workflows/pylint.yml/badge.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.19311889"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19311889-1682D4"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Linux-333?logo=linux&logoColor=white">
+  <img alt="tc netem" src="https://img.shields.io/badge/faults-tc%2Fnetem-0ea5e9">
+  <img alt="eBPF XDP" src="https://img.shields.io/badge/monitoring-eBPF%2FXDP-f59e0b">
+  <img alt="Helm" src="https://img.shields.io/badge/deploy-Helm-0F1689?logo=helm&logoColor=white">
+  <a href="https://opencollective.com/ddlsim-lab"><img alt="Open Collective" src="https://img.shields.io/badge/support-Open%20Collective-7FADF2?logo=opencollective&logoColor=white"></a>
 </p>
 
 <!-- Visual tech strip -->
@@ -46,6 +56,21 @@
 **Created by Kaitlyn Brishae Truby (Kaitlyn Truby)** | Contributed by many American universities  
 
 ---
+
+## A note from the project
+
+> Although some research bodies turned our project down at first, we carried on with our research, with love, from early 2025 to the end of 2026, and we are still building many things. Thank you to everyone who contributed to the project, to our current researchers and to the hidden contributors.
+
+<p dir="rtl">على الرغم من الجهات البحثية التي رفضت مشروعنا في الأول، واصلنا أبحاثنا بكل حب من بداية 2025 إلى نهاية 2026، وما زلنا نصنع أشياء كثيرة. شكراً لمن ساهم في المشروع، شكراً للباحثين الحاليين والمساهمين الخفاء.</p>
+
+## Platform 1.0
+
+```bash
+python -m ddlsim run --config configs/v1_benchmark.json --out results/my-run
+python -m ddlsim web
+```
+
+[Using the platform](docs/platform.md) · [Architecture](docs/architecture.md) · [v1 results](docs/results-v1.md) · [Deployment](docs/deployment.md) · [Partner with us](docs/partners.md) · [Sponsors](SPONSORS.md) · [Roadmap](ROADMAP.md)
 
 ##  Abstract  
 DDLSim-Lab is an open-source research project that provides a distributed simulation environment using bare metal nodes for performance evaluation of simulation workloads on cloud vs bare metal and scalable lab infrastructure for cybersecurity training.  
@@ -111,10 +136,10 @@ pip install -r requirements.txt
 # Basic 2-node networking simulation with random latency and packet loss
 python main.py
 
-# Advanced configuration example
-python main.py --config configs/edge_cloud_hybrid.yaml
+# Multi-node experiment with real network faults
+python -m ddlsim run --config examples/experiment.json
 
-# Launch the automated daily training pipeline (see docs/automation.md)
+# Launch the automated daily training pipeline
 ./daily_pipeline.sh
 ```
 
