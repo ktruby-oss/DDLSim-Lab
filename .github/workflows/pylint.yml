@@ -14,19 +14,46 @@ jobs:
   cpu:
     name: Python 3.10 / PyTorch 2.7.1 (CPU)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - name: Install PyTorch CPU and Pylint
+      - name: Install PyTorch CPU, Matplotlib and Pylint
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
-          python -m pip install pylint==3.3.8
+          python -m pip install matplotlib pylint==3.3.8
       - name: Check Python for Pylint errors
-        run: python -m pylint --errors-only main.py auto_run_ddlsim.py tests/test_basic.py
+        run: python -m pylint --errors-only main.py auto_run_ddlsim.py ddlsim tests
       - name: Check pipeline shell syntax
         run: bash -n daily_pipeline.sh
-      - name: Run the CPU/Gloo tests
+      - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  kernel:
+    name: netem and XDP tests (root)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system tools and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang linux-libc-dev iproute2 iputils-ping
+          sudo apt-get install -y "linux-modules-extra-$(uname -r)" || true
+          command -v bpftool || sudo apt-get install -y "linux-tools-$(uname -r)" linux-tools-common
+          sudo python3 -m venv /opt/ddlsim
+          sudo /opt/ddlsim/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          sudo /opt/ddlsim/bin/pip install matplotlib
+      - name: Run tests as root (XDP attach included)
+        run: sudo env "PATH=/opt/ddlsim/bin:$PATH" /opt/ddlsim/bin/python -m unittest discover -s tests -v
+
+  docker:
+    name: Two-container DDP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run DDP across two containers with 20 ms netem delay
+        run: DELAY_MS=20 docker compose up --build --abort-on-container-failure
