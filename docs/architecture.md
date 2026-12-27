@@ -13,6 +13,7 @@ DDLSim-Lab 1.0 has two layers.
 | `ddlsim.bench` | DDP workload, TCP goodput probe, experiment runner |
 | `ddlsim.analysis` | Statistics, charts, CSV/JSON/Markdown/HTML reports |
 | `ddlsim.web` | Local dashboard |
+| `deploy/` | Helm chart, Prometheus and Grafana stack, bare-metal scripts |
 
 ## Topology
 

@@ -92,4 +92,5 @@ RANK=0 WORLD_SIZE=2 MASTER_ADDR=<ip-of-machine-0> MASTER_PORT=29500 \
 
 `ddlsim.cluster.SshNode` with `Coordinator` can launch and collect these ranks from
 one machine. Open the rendezvous and Gloo ports only between the test machines.
-Multi-machine measurements and Kubernetes manifests are planned for the next release.
+See [deployment.md](deployment.md) for Kubernetes, Grafana and bare metal. Multi-machine
+measurements are planned for the next release.

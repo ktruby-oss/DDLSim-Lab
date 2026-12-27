@@ -1,6 +1,6 @@
 # v1 results
 
-First release measurements, 27 December 2026. Full tables and charts:
+v1 measurements. DDLSim-Lab has been developed since 2025. Full tables and charts:
 [results/v1/report.md](../results/v1/report.md). Raw data: `results/v1/raw/`.
 
 ## Setup
@@ -59,4 +59,4 @@ this release.
 
 Single-host emulated links with CPU training on synthetic data. Planned for the next
 releases: multi-machine measurements, XDP measurement data, larger models and node
-counts, GPU workloads and Kubernetes.
+counts, GPU workloads and multi-node Kubernetes runs.

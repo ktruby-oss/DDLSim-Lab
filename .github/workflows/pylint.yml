@@ -23,9 +23,9 @@ jobs:
       - name: Install PyTorch CPU, Matplotlib and Pylint
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
-          python -m pip install matplotlib pylint==3.3.8
+          python -m pip install matplotlib pyyaml pylint==3.3.8
       - name: Check Python for Pylint errors
-        run: python -m pylint --errors-only main.py auto_run_ddlsim.py ddlsim tests
+        run: python -m pylint --errors-only main.py auto_run_ddlsim.py ddlsim tests deploy/bare-metal/launch.py
       - name: Check pipeline shell syntax
         run: bash -n daily_pipeline.sh
       - name: Run tests
@@ -57,3 +57,46 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run DDP across two containers with 20 ms netem delay
         run: DELAY_MS=20 docker compose up --build --abort-on-container-failure
+
+  kubernetes:
+    name: Helm chart on kind
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a cluster and load the image
+        run: |
+          sudo modprobe sch_netem || true
+          docker build -t ddlsim-lab:1.0.0 .
+          kind create cluster
+          kind load docker-image ddlsim-lab:1.0.0
+      - name: Run a two-pod DDP experiment with 20 ms delay
+        run: |
+          helm lint deploy/kubernetes/ddlsim
+          helm install exp1 deploy/kubernetes/ddlsim --set netem="delay 20ms"
+          kubectl wait --for=condition=complete job/exp1 --timeout=600s
+          kubectl logs -l job-name=exp1 -c rank
+      - name: Show pod state on failure
+        if: failure()
+        run: kubectl describe pods; kubectl logs -l job-name=exp1 --all-containers
+
+  grafana:
+    name: Prometheus and Grafana stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: docker compose -f deploy/grafana/docker-compose.yml up -d --build
+      - name: Check that Prometheus scrapes results and Grafana loads the dashboard
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS --get http://127.0.0.1:9090/api/v1/query \
+                 --data-urlencode 'query=ddlsim_result_median{run="v1",metric="step_ms"}' | grep -q high_latency \
+               && curl -fsS http://127.0.0.1:3000/api/dashboards/uid/ddlsim-overview | grep -q "DDLSim-Lab overview"; then
+              echo "stack verified"; exit 0
+            fi
+            sleep 3
+          done
+          docker compose -f deploy/grafana/docker-compose.yml logs
+          exit 1

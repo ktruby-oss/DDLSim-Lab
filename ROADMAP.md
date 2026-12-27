@@ -1,5 +1,7 @@
 # DDLSim-Lab Roadmap
 
+DDLSim-Lab has been developed since 2025.
+
 ## Starting point (analysis of commit f4c6c32)
 
 | Component | Current state |
@@ -47,4 +49,4 @@ execution, benchmarks, raw data and published results, analysis, UI, packaging.
 ## Releases
 
 - **v1:** phases 1 to 10, results measured on single-host emulated links.
-- **Next releases:** multi-machine runs, Kubernetes, GPU workloads, larger topologies on dedicated hardware.
+- **Next releases:** multi-machine and multi-node Kubernetes runs, GPU workloads, larger topologies on dedicated hardware.

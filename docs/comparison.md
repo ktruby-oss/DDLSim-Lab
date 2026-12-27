@@ -21,5 +21,5 @@ run, so this compares scope, not performance.
 
 ## Gaps to close next
 
-Kubernetes support, custom topologies, partitions between selected node pairs,
+Multi-node Kubernetes runs, custom topologies, partitions between selected node pairs,
 multi-machine validation and larger workloads.
