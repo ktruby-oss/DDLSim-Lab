@@ -23,6 +23,7 @@ python -m ddlsim web
 - [Using the platform](../platform.md)
 - [Architecture](../architecture.md)
 - [v1 results](../results-v1.md)
+- [Related projects](../comparison.md)
 - [Roadmap](../../ROADMAP.md)
 
 ## Why we are looking for hardware
