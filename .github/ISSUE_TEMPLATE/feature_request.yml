@@ -1,0 +1,9 @@
+name: Feature request
+description: Suggest a scenario, metric or tool
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: {label: The problem}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Your proposal}

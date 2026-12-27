@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use DDLSim-Lab in your research, please cite it."
+title: "DDLSim-Lab"
+type: software
+authors:
+  - family-names: Truby
+    given-names: Kaitlyn Brishae
+repository-code: "https://github.com/ktruby-oss/DDLSim-Lab"
+license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.19311889
+    description: Zenodo dataset record

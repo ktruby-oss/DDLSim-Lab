@@ -1,0 +1,8 @@
+name: Research collaboration or sponsorship
+description: Testbed time, hardware, credits, funding or joint research
+body:
+  - type: input
+    attributes: {label: Organisation}
+  - type: textarea
+    attributes: {label: What you would like to do, description: This issue is public.}
+    validations: {required: true}

@@ -1,0 +1,12 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened, description: Include the command and its output.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What you expected}
+  - type: input
+    attributes: {label: Environment, placeholder: "Distribution, kernel, Python, root or user namespaces"}
+    validations: {required: true}

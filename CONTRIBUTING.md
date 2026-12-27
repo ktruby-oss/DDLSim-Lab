@@ -23,3 +23,18 @@ We use GitHub issues to track public bugs. Report a bug by opening a new issue; 
 
 ## License
 By contributing, you agree that your contributions will be licensed under its MIT License.
+
+## Run the checks locally
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+Tests that need namespaces, root or XDP are skipped where the host cannot run them.
+CI runs them on a root runner.
+
+## Good first contributions
+
+New fault scenarios, custom topologies, partitions between selected nodes, dashboard
+improvements and results from your own hardware (include the run directory).
