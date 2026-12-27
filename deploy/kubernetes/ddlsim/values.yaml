@@ -1,0 +1,10 @@
+image: ddlsim-lab:1.0.0
+imagePullPolicy: IfNotPresent
+nodes: 2
+steps: 20
+# Arguments for `tc qdisc add dev eth0 root netem`, applied inside each pod only.
+netem: "delay 0ms"
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+# Set true to place every rank on a different Kubernetes node.
+spreadAcrossNodes: false

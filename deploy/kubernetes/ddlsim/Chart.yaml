@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ddlsim
+description: Multi-pod PyTorch DDP experiment with netem faults
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

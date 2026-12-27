@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    job-name: {{ .Release.Name }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  completionMode: Indexed
+  completions: {{ .Values.nodes }}
+  parallelism: {{ .Values.nodes }}
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: ddlsim
+    spec:
+      subdomain: {{ .Release.Name }}
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      {{- if .Values.spreadAcrossNodes }}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: ddlsim
+      {{- end }}
+      initContainers:
+        - name: netem
+          image: {{ .Values.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [sh, -c, "tc qdisc add dev eth0 root netem $NETEM && tc qdisc show dev eth0"]
+          env:
+            - name: NETEM
+              value: {{ .Values.netem | quote }}
+          securityContext:
+            capabilities:
+              add: [NET_ADMIN]
+      containers:
+        - name: rank
+          image: {{ .Values.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: [sh, -c]
+          args:
+            - RANK=$JOB_COMPLETION_INDEX exec python -m ddlsim.bench.ddp_workload --steps {{ int .Values.steps }}
+          env:
+            - name: WORLD_SIZE
+              value: {{ .Values.nodes | quote }}
+            - name: MASTER_ADDR
+              value: "{{ .Release.Name }}-0.{{ .Release.Name }}"
+            - name: MASTER_PORT
+              value: "29500"
+            - name: GLOO_SOCKET_IFNAME
+              value: eth0
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
