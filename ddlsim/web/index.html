@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDLSim-Lab</title>
+<style>
+body{font:15px system-ui;margin:0;background:#f5f6f8;color:#1b1f24}
+header{background:#111827;color:#fff;padding:12px 20px;font-weight:600}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:16px}
+section{background:#fff;border:1px solid #dde1e6;border-radius:8px;padding:14px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:inline-block;margin:0 14px 8px 0}
+input{padding:4px;width:90px}
+button{padding:5px 12px;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #e5e7eb;padding:5px 8px;text-align:left}
+.scroll{overflow-x:auto}
+svg{width:100%;height:160px;background:#fafafa;border:1px solid #eee}
+#message{color:#b91c1c;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>DDLSim-Lab dashboard</header>
+<main>
+<section>
+  <h2>New experiment</h2>
+  <label>Name <input id="name" value="experiment"></label>
+  <label>Nodes <input id="nodes" type="number" value="2" min="2" max="16"></label>
+  <label>Repetitions <input id="repetitions" type="number" value="1" min="1" max="50"></label>
+  <label>DDP steps <input id="steps" type="number" value="10" min="0"></label>
+  <label>Pings <input id="ping_count" type="number" value="50" min="0"></label>
+  <div id="scenarios"></div>
+  <p>Custom conditions:
+    <label>Latency ms <input id="latency_ms" type="number" min="0"></label>
+    <label>Jitter ms <input id="jitter_ms" type="number" min="0"></label>
+    <label>Loss % <input id="loss_pct" type="number" min="0" max="100"></label>
+    <label>Rate Mbit/s <input id="rate_mbit" type="number" min="0"></label>
+  </p>
+  <button id="start">Start</button>
+  <div id="message"></div>
+</section>
+<section><h2>Experiments</h2><div class="scroll"><table id="runs"></table></div></section>
+<section>
+  <h2>Live: <span id="liveName">select a run</span></h2>
+  <div>Transmit Mbit/s (node0)</div><svg id="rate"></svg>
+  <div>Netem drops (node0, cumulative)</div><svg id="drops"></svg>
+</section>
+<section><h2>Results (median)</h2><div id="chart"></div><div class="scroll"><table id="summary"></table></div></section>
+<section><h2>Compare two runs</h2>
+  <select id="a"></select> vs <select id="b"></select> <button id="compare">Compare</button>
+  <div class="scroll"><table id="comparison"></table></div></section>
+</main>
+<script>
+const TOKEN = "__TOKEN__";
+const $ = id => document.getElementById(id);
+let selected = location.hash.slice(1) || null, finishedShown = null;
+
+async function api(path, body) {
+  const options = body ? {method: "POST", body: JSON.stringify(body),
+    headers: {"X-DDLSim-Token": TOKEN, "Content-Type": "application/json"}} : {};
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+function cell(row, content, tag = "td") {
+  const element = document.createElement(tag);
+  content instanceof Node ? element.append(content) : element.textContent = content;
+  row.append(element);
+  return element;
+}
+function table(target, header, rows) {
+  target.replaceChildren();
+  for (const [index, values] of [header, ...rows].entries()) {
+    const row = target.insertRow();
+    values.forEach(v => cell(row, v, index ? "td" : "th"));
+  }
+}
+function button(text, action) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = () => action().catch(e => $("message").textContent = e.message);
+  return b;
+}
+function line(svg, values) {
+  svg.replaceChildren();
+  if (values.length < 2) return;
+  const w = svg.clientWidth, h = svg.clientHeight, peak = Math.max(...values, 0), max = peak || 1;
+  const ns = "http://www.w3.org/2000/svg";
+  const path = document.createElementNS(ns, "polyline");
+  path.setAttribute("points", values.map((v, i) =>
+    `${i * w / (values.length - 1)},${h - 5 - v / max * (h - 25)}`).join(" "));
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", "#2563eb");
+  const label = document.createElementNS(ns, "text");
+  label.setAttribute("x", 4);
+  label.setAttribute("y", 14);
+  label.textContent = "max " + Number(peak.toPrecision(3));
+  svg.append(path, label);
+}
+async function loadScenarios() {
+  for (const s of await api("/api/scenarios")) {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox"; box.value = s.name; box.style.width = "auto";
+    box.checked = ["baseline", "high_latency", "packet_loss"].includes(s.name);
+    label.title = s.description;
+    label.append(box, " " + s.name);
+    $("scenarios").append(label);
+  }
+}
+async function start() {
+  const data = {name: $("name").value};
+  for (const k of ["nodes", "repetitions", "steps", "ping_count"]) data[k] = Number($(k).value);
+  data.scenarios = [...$("scenarios").querySelectorAll(":checked")].map(b => b.value);
+  const custom = {};
+  for (const k of ["latency_ms", "jitter_ms", "loss_pct", "rate_mbit"])
+    if ($(k).value !== "") custom[k] = Number($(k).value);
+  if (Object.keys(custom).length) data.scenarios.push({name: "custom", conditions: custom});
+  $("message").textContent = "";
+  selected = (await api("/api/runs", data)).id;
+}
+async function showSummary(id) {
+  const data = await api(`/api/runs/${id}/summary`);
+  const keys = ["rtt_ms", "ping_loss_pct", "throughput_mbit_s", "step_ms"];
+  const fmt = v => v === null ? "-" : Number(v.toPrecision(3));
+  table($("summary"), ["Scenario", "RTT ms", "Loss %", "Goodput Mbit/s", "Step ms", "Step P95", "Step P99"],
+    Object.entries(data).map(([name, m]) => [name, ...keys.map(k => fmt(m[k].median)),
+      fmt(m.step_ms.p95), fmt(m.step_ms.p99)]));
+  $("chart").replaceChildren();
+  const max = Math.max(...Object.values(data).map(m => m.step_ms.median || 0));
+  for (const [name, m] of Object.entries(data)) {
+    if (m.step_ms.median === null || !max) continue;
+    const row = document.createElement("div"), bar = document.createElement("span");
+    row.textContent = `${name}: ${fmt(m.step_ms.median)} ms step `;
+    bar.style.cssText = `display:inline-block;height:10px;background:#2563eb;width:${50 * m.step_ms.median / max}%`;
+    row.append(bar);
+    $("chart").append(row);
+  }
+}
+async function refresh() {
+  const runs = await api("/api/runs");
+  table($("runs"), ["Run", "State", "Progress", "Current", "", "Download"], runs.map(r => {
+    const actions = document.createElement("span"), links = document.createElement("span");
+    actions.append(button("View", async () => { selected = r.id; finishedShown = null; await refresh(); }));
+    if (r.state === "running") actions.append(button("Stop", () => api(`/api/runs/${r.id}/stop`, {})));
+    for (const file of ["report.html", "report.md", "summary.csv", "summary.json"]) {
+      const a = document.createElement("a");
+      a.href = `/api/runs/${r.id}/${file}`; a.textContent = file + " ";
+      links.append(a);
+    }
+    return [r.id, r.state, r.total ? `${r.done}/${r.total}` : "-", r.current || "-", actions, links];
+  }));
+  for (const select of [$("a"), $("b")]) {
+    if (select.options.length !== runs.length) {
+      select.replaceChildren(...runs.map(r => new Option(r.id, r.id)));
+    }
+  }
+  const run = runs.find(r => r.id === selected);
+  if (!run) return;
+  const live = await api(`/api/runs/${run.id}/live`);
+  $("liveName").textContent = `${run.id} ${live.scenario || ""} (${run.state})`;
+  line($("rate"), live.samples.map(s => Number(s.tx_mbit_s || 0)));
+  line($("drops"), live.samples.map(s => Number(s.qdisc_drops || 0)));
+  if (run.done && finishedShown !== run.id + run.done) {
+    finishedShown = run.id + run.done;
+    await showSummary(run.id);
+  }
+  if (run.errors && run.errors.length) $("message").textContent = run.errors.join("\n");
+}
+$("start").onclick = () => start().catch(e => $("message").textContent = e.message);
+$("compare").onclick = async () => {
+  try {
+    const rows = await api(`/api/compare/${$("a").value}/${$("b").value}`);
+    table($("comparison"), ["Scenario", "Metric", "A", "B", "Change"], rows.map(r =>
+      [r.scenario, r.metric, r.a.toPrecision(3), r.b.toPrecision(3),
+       r.change_pct === null ? "-" : r.change_pct.toFixed(1) + "%"]));
+  } catch (e) { $("message").textContent = e.message; }
+};
+async function loop() {
+  try { await refresh(); } catch (e) { $("message").textContent = e.message; }
+  setTimeout(loop, 1500);
+}
+loadScenarios().then(loop);
+</script>
+</body>
+</html>
