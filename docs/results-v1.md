@@ -29,6 +29,13 @@ of the 3 repetitions, and replies resumed after restore.
 - 2% loss barely moves the median step but raises P95 from about 4 ms to 131 ms.
 - Combined faults are far worse than any single one tested: a 1535 ms median step.
 
+## XDP validation
+
+On a GitHub Actions `ubuntu-24.04` runner, as root, the XDP program was attached to a
+node interface and counted the ICMP packets sent to it (test `test_attach_counts_icmp`,
+passed in [this CI run](https://github.com/ktruby-oss/DDLSim-Lab/actions/runs/52183409176)).
+This is a functional check. The benchmark tables above use kernel interface counters.
+
 ## Reproduce
 
 ```bash
@@ -45,5 +52,5 @@ this release.
 ## Scope of v1
 
 Single-host emulated links with CPU training on synthetic data. Planned for the next
-releases: multi-machine measurements, XDP validation data, larger models and node
+releases: multi-machine measurements, XDP measurement data, larger models and node
 counts, GPU workloads and Kubernetes.
