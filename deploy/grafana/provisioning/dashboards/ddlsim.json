@@ -1,0 +1,183 @@
+{
+  "uid": "ddlsim-overview",
+  "title": "DDLSim-Lab overview",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Transmit rate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(ddlsim_interface_tx_bytes_total{interface!=\"lo\"}[1m]) * 8",
+          "legendFormat": "{{interface}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Receive rate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(ddlsim_interface_rx_bytes_total{interface!=\"lo\"}[1m]) * 8",
+          "legendFormat": "{{interface}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Dropped packets per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "pps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(ddlsim_interface_tx_dropped_total[1m]) + rate(ddlsim_interface_rx_dropped_total[1m])",
+          "legendFormat": "{{interface}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "DDP step time, median",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ddlsim_result_median{metric=\"step_ms\"}",
+          "legendFormat": "{{scenario}}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Round-trip latency, P95",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ddlsim_result_p95{metric=\"rtt_ms\"}",
+          "legendFormat": "{{scenario}}",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "TCP goodput (Mbit/s), median",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ddlsim"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ddlsim_result_median{metric=\"throughput_mbit_s\"}",
+          "legendFormat": "{{scenario}}",
+          "instant": true
+        }
+      ]
+    }
+  ]
+}

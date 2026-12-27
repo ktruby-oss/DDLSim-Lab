@@ -126,6 +126,11 @@ def parser():
     monitor.add_argument("--out", default="samples.csv")
     monitor.add_argument("--xdp", action="store_true", help="also count with XDP (root)")
 
+    export = commands.add_parser("export", help="Prometheus metrics endpoint")
+    export.add_argument("--host", default="127.0.0.1")
+    export.add_argument("--port", type=int, default=9100)
+    export.add_argument("--results", default="results")
+
     web = commands.add_parser("web", help="local dashboard")
     web.add_argument("--port", type=int, default=8080)
     web.add_argument("--results", default="results")
@@ -155,6 +160,11 @@ def main(argv=None):
             print(json.dumps(compare(args.run_a, args.run_b), indent=2))
         elif args.command == "recover":
             print(recover() or "nothing to recover")
+        elif args.command == "export":
+            from .monitor.exporter import make_server
+            with make_server(args.host, args.port, args.results) as server:
+                print(f"metrics on http://{args.host}:{server.server_port}/metrics", flush=True)
+                server.serve_forever()
         elif args.command == "web":
             from .web.server import serve
             serve(args.port, args.results)
