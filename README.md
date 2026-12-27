@@ -57,6 +57,14 @@
 
 ---
 
+## Watch the explainer (1:22)
+
+<p align="center">
+  <a href="https://github.com/ktruby-oss/DDLSim-Lab/blob/main/docs/assets/ddlsim_explainer.mp4">
+    <img src="docs/assets/explainer-poster.jpg" alt="Play the DDLSim-Lab explainer video" width="80%" />
+  </a>
+</p>
+
 ## Platform 1.0
 
 ```bash
