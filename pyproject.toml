@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddlsim-lab"
+version = "1.0.0"
+description = "Network fault injection and distributed training experiments on Linux"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ddp = ["torch>=2.0"]
+charts = ["matplotlib>=3.7"]
+
+[project.scripts]
+ddlsim = "ddlsim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ddlsim*"]
+
+[tool.setuptools.package-data]
+ddlsim = ["web/index.html", "monitor/ebpf/*.c"]

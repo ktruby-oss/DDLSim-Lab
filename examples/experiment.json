@@ -1,0 +1,12 @@
+{
+  "name": "example",
+  "nodes": 3,
+  "scenarios": [
+    "baseline",
+    "packet_loss",
+    {"name": "slow_wan", "conditions": {"latency_ms": 80, "jitter_ms": 10, "rate_mbit": 10}}
+  ],
+  "repetitions": 1,
+  "steps": 10,
+  "ping_count": 50
+}

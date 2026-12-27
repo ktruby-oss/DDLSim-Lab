@@ -39,3 +39,7 @@ venv.bak/
 DDLSim.zip
 README.md.backup
 README.md.bak
+# DDLSim local runs and build output
+results/run-*/
+results/web-*/
+*.o
