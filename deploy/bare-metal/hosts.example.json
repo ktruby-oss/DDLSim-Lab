@@ -1,0 +1,8 @@
+{
+  "steps": 30,
+  "port": 29500,
+  "hosts": [
+    {"name": "node0", "address": "192.0.2.10", "ssh": "user@192.0.2.10", "interface": "eth1"},
+    {"name": "node1", "address": "192.0.2.11", "ssh": "user@192.0.2.11", "interface": "eth1"}
+  ]
+}
