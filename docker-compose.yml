@@ -1,0 +1,25 @@
+# Two containers training together with PyTorch DDP, with netem inside each one.
+# Usage: DELAY_MS=20 docker compose up --build --abort-on-container-failure
+x-node: &node
+  build: .
+  image: ddlsim-lab:1.0.0
+  cap_add: [NET_ADMIN]
+  command:
+    - sh
+    - -c
+    - >-
+      tc qdisc add dev eth0 root netem delay $${DELAY_MS}ms &&
+      exec python -m ddlsim.bench.ddp_workload --steps 20
+
+services:
+  node0:
+    <<: *node
+    environment:
+      {RANK: 0, WORLD_SIZE: 2, MASTER_ADDR: node0, MASTER_PORT: 29500,
+       GLOO_SOCKET_IFNAME: eth0, DELAY_MS: "${DELAY_MS:-0}"}
+  node1:
+    <<: *node
+    environment:
+      {RANK: 1, WORLD_SIZE: 2, MASTER_ADDR: node0, MASTER_PORT: 29500,
+       GLOO_SOCKET_IFNAME: eth0, DELAY_MS: "${DELAY_MS:-0}"}
+    depends_on: [node0]
