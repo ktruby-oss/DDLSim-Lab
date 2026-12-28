@@ -1,16 +1,3 @@
-"""DDLSim-Lab: the entry point that connects the whole platform.
-
-    python main.py                  quick experiment with real netem delay
-    python main.py run [options]    your own experiment (also: python main.py --config FILE)
-    python main.py <command> ...    scenarios, report, compare, apply, recover,
-                                    monitor (--xdp), export (Prometheus), web (dashboard)
-
-An experiment goes through four stages here: fault injection (ddlsim.netem),
-monitoring (ddlsim.monitor), benchmarking (ddlsim.bench) and reporting (ddlsim.analysis).
-Experiments need Linux with sch_netem, and root or unprivileged user namespaces.
-The original single-host demo is kept in examples/original_demo.py.
-"""
-
 import json
 import os
 import sys
@@ -30,7 +17,6 @@ DEMO_KEYS = {"world_size", "epochs", "skip_probability", "latency_ms_min", "late
 
 
 def is_demo_config(argv):
-    """True if --config points at a settings file written for the original demo."""
     for index, arg in enumerate(argv):
         name, _, value = arg.partition("=")
         if name != "--config":
@@ -39,13 +25,12 @@ def is_demo_config(argv):
         try:
             data = json.loads(Path(value).read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return False  # the CLI reports unreadable files
+            return False
         return isinstance(data, dict) and bool(DEMO_KEYS & set(data))
     return False
 
 
 def load_experiment(args):
-    """Merge the config file with command line options and validate the result."""
     data = json.loads(Path(args.config).read_text(encoding="utf-8")) if args.config else {}
     for key in ("name", "nodes", "repetitions", "steps", "backend"):
         if getattr(args, key) is not None:
@@ -56,7 +41,6 @@ def load_experiment(args):
 
 
 def summary_table(summary):
-    """One line per scenario: round trip time and training step time."""
     def cell(scenario, metric, stat):
         value = summary[scenario].get(metric, {}).get(stat)
         return "-" if value is None else f"{value:.2f}"
@@ -69,7 +53,6 @@ def summary_table(summary):
 
 
 def run_pipeline(args, argv):
-    """Inject faults, monitor, benchmark and report: one complete experiment."""
     config = load_experiment(args)
     enter_sandbox(argv, program=(str(ROOT / "main.py"),))
     out = args.out or (Path("results") /
@@ -101,7 +84,6 @@ def main(argv=None):
         argv = QUICKSTART
     elif argv[0].startswith("-") and argv[0] not in ("-h", "--help"):
         argv = ["run", *argv]
-    # Worker processes and `python -m ddlsim` must find the package from any directory.
     os.environ["PYTHONPATH"] = os.pathsep.join(
         filter(None, [str(ROOT), os.environ.get("PYTHONPATH")]))
     return cli(argv, run=run_pipeline)
