@@ -28,7 +28,7 @@ jobs:
           sudo apt-get install -y openmpi-bin libopenmpi-dev
           python -m pip install mpi4py
       - name: Check Python for Pylint errors
-        run: python -m pylint --errors-only main.py auto_run_ddlsim.py ddlsim tests deploy/bare-metal/launch.py
+        run: python -m pylint --errors-only main.py examples auto_run_ddlsim.py ddlsim tests deploy/bare-metal/launch.py
       - name: Check pipeline shell syntax
         run: bash -n daily_pipeline.sh
       - name: Run tests

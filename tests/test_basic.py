@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
-MAIN = REPO / "main.py"
+MAIN = REPO / "examples" / "original_demo.py"
 
 
 def run_main(config_path):

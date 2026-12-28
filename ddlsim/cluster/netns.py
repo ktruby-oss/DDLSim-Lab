@@ -34,15 +34,15 @@ def sandbox_available():
     return subprocess.run(probe, capture_output=True, check=False).returncode == 0
 
 
-def enter_sandbox(module_args):
-    """Re-exec ``python -m ddlsim ...`` inside an isolated namespace (once)."""
+def enter_sandbox(module_args, program=("-m", "ddlsim")):
+    """Re-exec ``python -m ddlsim ...`` (or ``program``) inside an isolated namespace (once)."""
     if in_sandbox():
         return
     if not sandbox_available():
         raise RuntimeError("network namespaces with netem are not available here; "
                            "run as root on Linux with the sch_netem module")
     os.environ[_MARK] = "1"
-    command = sandbox_command([sys.executable, "-m", "ddlsim", *module_args])
+    command = sandbox_command([sys.executable, *program, *module_args])
     os.execvp(command[0], command)
 
 

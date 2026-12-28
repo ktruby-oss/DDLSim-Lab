@@ -1,4 +1,4 @@
-"""Run main.py with a fresh local output directory and save its settings."""
+"""Run the original demo with a fresh local output directory and save its settings."""
 
 import argparse
 from dataclasses import asdict, replace
@@ -9,15 +9,15 @@ import subprocess
 import sys
 import tempfile
 
-from main import Config, load_config
+from examples.original_demo import Config, load_config
 
 ROOT = Path(__file__).resolve().parent
 
 
 def main() -> int:
-    """Use the main simulator instead of maintaining a second training loop."""
+    """Use the demo itself instead of maintaining a second training loop."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, help="JSON settings for main.py")
+    parser.add_argument("--config", type=Path, help="JSON settings for the original demo")
     parser.add_argument("--run-dir", type=Path, help="new output directory; it must not exist")
     args = parser.parse_args()
 
@@ -46,7 +46,7 @@ def main() -> int:
 
     print(f"Run directory: {run_dir}", flush=True)
     return subprocess.run(
-        [sys.executable, str(ROOT / "main.py"), "--config", str(snapshot)], check=False
+        [sys.executable, str(ROOT / "examples" / "original_demo.py"), "--config", str(snapshot)], check=False
     ).returncode
 
 

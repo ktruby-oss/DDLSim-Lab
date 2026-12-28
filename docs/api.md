@@ -1,6 +1,6 @@
 # DDLSim-Lab API reference
 
-> **1.0:** this page describes `main.py`. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
+> **Note:** this page describes the original demo, `examples/original_demo.py`. `python main.py` now starts the platform. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
 
 DDLSim-Lab runs PyTorch DistributedDataParallel (DDP) with the Gloo backend on a single machine. It spawns local CPU worker processes and trains a small model on synthetic tensors. Delays and skipped training updates are simulated in Python. It does not shape or drop packets, emulate network links, or launch workers on other machines or GPUs.
 
@@ -9,8 +9,8 @@ DDLSim-Lab runs PyTorch DistributedDataParallel (DDP) with the Gloo backend on a
 Run from the repository root with a PyTorch build that includes distributed Gloo support:
 
 ```bash
-python main.py
-python main.py --config FILE.json
+python examples/original_demo.py
+python examples/original_demo.py --config FILE.json
 ```
 
 Omit `--config` to use all defaults. A config file must contain a UTF-8 JSON object, not YAML. You can specify just the settings you want to change. Unknown keys and invalid values are rejected before workers start.
@@ -45,11 +45,11 @@ Example `local.json` with two workers, three updates, and no simulated delay or 
 }
 ```
 
-Run it with `python main.py --config local.json`.
+Run it with `python examples/original_demo.py --config local.json`.
 
 ## Python implementation
 
-The definitions below are in [`main.py`](../main.py). The CLI is the entry point for running the demo. The worker helpers rely on the local process group; they are not a standalone network API.
+The definitions below are in [`examples/original_demo.py`](../examples/original_demo.py). The CLI is the entry point for running the demo. The worker helpers rely on the local process group; they are not a standalone network API.
 
 | Definition | Behavior |
 | --- | --- |

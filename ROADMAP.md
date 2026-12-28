@@ -6,10 +6,10 @@ DDLSim-Lab has been developed since 2025.
 
 | Component | Current state |
 | --- | --- |
-| `main.py` | PyTorch DDP (Gloo) on local CPU processes, synthetic data. Latency is a Python `sleep`, "loss" is a skipped update. No packets are shaped or dropped. |
-| `auto_run_ddlsim.py`, `daily_pipeline.sh` | Wrappers that run `main.py` and keep per-run logs. |
+| `examples/original_demo.py` (was `main.py`) | PyTorch DDP (Gloo) on local CPU processes, synthetic data. Latency is a Python `sleep`, "loss" is a skipped update. No packets are shaped or dropped. |
+| `auto_run_ddlsim.py`, `daily_pipeline.sh` | Wrappers that run the demo and keep per-run logs. |
 | `tests/test_basic.py` | 2 end-to-end tests (config validation, skip agreement across ranks). Both pass. |
-| `configs/edge_cloud_hybrid.yaml` | A design sketch (bare metal, GPUs, 62 nodes). `main.py` reads JSON only and rejects it. |
+| `configs/edge_cloud_hybrid.yaml` | A design sketch (bare metal, GPUs, 62 nodes). The demo reads JSON only and rejects it. |
 | `requirements.txt` | Lists many packages the code never imports (mpi4py, grpc, kubernetes, ...). |
 | `logs/` | Historical May 2025 loss logs, tracked although `.gitignore` excludes `logs/`. |
 | Public text | README describes bare metal, Kubernetes, Prometheus/Grafana and a security range that are not in the code. |
@@ -21,7 +21,7 @@ execution, benchmarks, raw data and published results, analysis, UI, packaging.
 
 ## Design
 
-- `main.py` stays as it is, so existing commands and tests keep working.
+- `main.py` is the platform entry point; the original demo moved to `examples/original_demo.py`.
 - New code lives in the `ddlsim/` package: `netem/`, `monitor/`, `cluster/`,
   `bench/`, `analysis/`, `web/`, `cli.py`.
 - Standard library first. PyTorch only for DDP workloads, Matplotlib only for charts.

@@ -138,14 +138,15 @@ def parser():
     return root
 
 
-def main(argv=None):
+def main(argv=None, run=None):
+    """Run one command. ``run`` replaces the handler of the ``run`` command."""
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parser().parse_args(argv)
     signal.signal(signal.SIGTERM, _interrupt)
     signal.signal(signal.SIGINT, _interrupt)
     try:
         if args.command == "run":
-            return _run(args, argv)
+            return (run or _run)(args, argv)
         if args.command == "apply":
             return _apply(args)
         if args.command == "monitor":

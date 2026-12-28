@@ -1,5 +1,7 @@
 # DDLSim-Lab execution status
 
+> Historical record. The `main.py` described here now lives in `examples/original_demo.py`.
+
 Last verified: 22 December 2026. The results below cover local CPU runs with
 PyTorch DistributedDataParallel (DDP) and the Gloo backend. A worker is a
 process on one machine, not a separate physical node.

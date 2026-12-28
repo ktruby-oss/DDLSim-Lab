@@ -137,13 +137,15 @@ pip install -r requirements.txt
 ##  Running the Simulator  
 
 ```bash
-# Basic 2-node networking simulation with random latency and packet loss
+# Quick experiment: PyTorch DDP on two isolated nodes, without and with real netem delay.
+# Needs Linux, PyTorch, Matplotlib and root (or unprivileged user namespaces).
 python main.py
 
-# Multi-node experiment with real network faults
-python -m ddlsim run --config examples/experiment.json
+# Multi-node experiment from a config file
+python main.py --config examples/experiment.json
 
-# Launch the automated daily training pipeline
+# Original single-host demo (simulated delays), and its run wrapper
+python examples/original_demo.py
 ./daily_pipeline.sh
 ```
 

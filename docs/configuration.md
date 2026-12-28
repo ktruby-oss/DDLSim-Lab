@@ -1,6 +1,6 @@
 # Configuration Reference
 
-> **1.0:** this page describes `main.py`. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
+> **Note:** this page describes the original demo, `examples/original_demo.py`. `python main.py` now starts the platform. For real tc/netem faults, multi-node runs and benchmarks see [platform.md](platform.md).
 
 DDLSim-Lab runs local CPU workers on one machine using PyTorch DistributedDataParallel with Gloo. It reads an optional UTF-8 JSON configuration file. The file must contain a single, flat JSON object. YAML, backend selection (including MPI and ZeroMQ), and packet-loss settings are not supported.
 
@@ -9,8 +9,8 @@ DDLSim-Lab runs local CPU workers on one machine using PyTorch DistributedDataPa
 From the repository root:
 
 ```sh
-python main.py                      # Use all defaults
-python main.py --config config.json # Override the keys in this file
+python examples/original_demo.py  # Use all defaults
+python examples/original_demo.py --config config.json # Override the keys in this file
 ```
 
 Omitted keys keep their defaults. An empty JSON object (`{}`) uses the same settings as running without `--config`.
@@ -38,7 +38,7 @@ The program creates the log directory and any missing parent directories before 
 
 ## Example: two local workers
 
-Save this as `config.json` and run `python main.py --config config.json`:
+Save this as `config.json` and run `python examples/original_demo.py --config config.json`:
 
 ```json
 {
