@@ -180,7 +180,7 @@ This work is made possible by contributions from:
 If you use DDLSim-Lab in your research, please cite our project:  
 
 ```bibtex
-@software{truby2025ddlsimlab,
+@software{DDLSIM-Lab,
   author = {Kaitlyn Brishae Truby},
   title  = {DDLSim-Lab},
   year   = {2025},
