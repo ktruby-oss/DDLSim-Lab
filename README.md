@@ -144,7 +144,7 @@ python main.py
 # Multi-node experiment from a config file
 python main.py --config examples/experiment.json
 
-# Original single-host demo (simulated delays), and its run wrapper
+# Demo example: the original 2025 prototype, kept for the record and superseded by the platform
 python examples/original_demo.py
 ./daily_pipeline.sh
 ```

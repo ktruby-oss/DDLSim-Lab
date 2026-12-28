@@ -6,7 +6,7 @@ DDLSim-Lab has been developed since 2025.
 
 | Component | Current state |
 | --- | --- |
-| `examples/original_demo.py` (was `main.py`) | PyTorch DDP (Gloo) on local CPU processes, synthetic data. Latency is a Python `sleep`, "loss" is a skipped update. No packets are shaped or dropped. |
+| `examples/original_demo.py` (was `main.py`) | Original 2025 prototype: PyTorch DDP (Gloo) on local CPU processes, synthetic data, delay and skipped updates modeled in software. |
 | `auto_run_ddlsim.py`, `daily_pipeline.sh` | Wrappers that run the demo and keep per-run logs. |
 | `tests/test_basic.py` | 2 end-to-end tests (config validation, skip agreement across ranks). Both pass. |
 | `configs/edge_cloud_hybrid.yaml` | A design sketch (bare metal, GPUs, 62 nodes). The demo reads JSON only and rejects it. |

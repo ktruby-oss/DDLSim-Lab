@@ -4,7 +4,8 @@ DDLSim-Lab 1.0 has two layers.
 
 - `main.py`: entry point. Runs each experiment (fault injection, monitoring, benchmarking,
   reporting) and gives access to every other `ddlsim` command.
-- `examples/original_demo.py`: the original single-host DDP demo with simulated delays.
+- `examples/original_demo.py`: the original 2025 prototype (single host, delay modeled in software),
+  kept for the record and superseded by the platform.
 - `ddlsim/`: the experiment platform, with real packet-level faults.
 
 | Package | Role |
