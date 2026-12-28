@@ -196,7 +196,8 @@ DDLSim-Lab is licensed under the [MIT License](LICENSE).
 ##  Contact  
 For questions, collaborations, or media inquiries:  
 - **Project Lead**: Kaitlyn Brishae Truby (Kaitlyn Truby)  
-- **Email**: Kaitlyn.Truby@mail2scientist.com 
+- **Email**: kaitlyn.truby@keemail.me
+
 
 > _"The best way to predict the future is to simulate it."_  
 > — Adapted from Alan Kay
