@@ -181,12 +181,13 @@ If you use DDLSim-Lab in your research, please cite our project:
 
 ```bibtex
 @software{truby2025ddlsimlab,
-  author = {Truby, Kaitlyn Brishae},
-  title = {DDLSim-Lab: Distributed Simulation Environment using Bare Metal Nodes},
-  year = {2025},
-  publisher = {GitHub},
-  journal = {GitHub repository},
-  howpublished = {\url{https://github.com/ktruby-oss/DDLSim-Lab}}
+  author    = {Truby, Kaitlyn Brishae},
+  title     = {{DDLSim-Lab}: Network Fault Injection for Distributed Deep Learning Training},
+  year      = {2025},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19311889},
+  url       = {https://github.com/ktruby-oss/DDLSim-Lab}
 }
 ```
 
