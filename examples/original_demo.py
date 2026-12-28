@@ -1,13 +1,3 @@
-"""DDLSim-Lab original prototype (2025), a demo example kept for the record.
-
-This first version trains with PyTorch DistributedDataParallel on local CPU workers
-and models delay and skipped updates in software. It has been superseded by the
-platform, which works on real Linux networking: start it with `python main.py`.
-
-Run `python examples/original_demo.py` or pass a JSON object with `--config path/to/config.json`.
-
-Original implementation: Kaitlyn Brishae Truby. License: MIT.
-"""
 
 import argparse
 import json
